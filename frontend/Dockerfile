@@ -1,9 +1,11 @@
 # Этап 1: сборка фронтенда (Vite кладёт готовые файлы в dist)
-# Не alpine: в package-lock.json есть сборщик rollup только для обычного Linux (glibc)
 FROM node:20-slim AS builder
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+# В package-lock.json записан сборщик rollup только для Windows,
+# поэтому доставляем его версию для Linux той же версии, что и rollup
+RUN npm ci \
+  && npm install --no-save "@rollup/rollup-linux-x64-gnu@$(node -p "require('rollup/package.json').version")"
 COPY . .
 # Адреса API относительные: nginx сам перешлёт их бэкенду
 ENV VITE_API_URL=/api/afisha
