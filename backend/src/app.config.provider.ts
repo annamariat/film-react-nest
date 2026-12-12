@@ -1,3 +1,4 @@
+import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 export const CONFIG = 'CONFIG';
@@ -5,6 +6,8 @@ export const CONFIG = 'CONFIG';
 export interface AppConfigDatabase {
   driver: string;
   url: string;
+  username: string;
+  password: string;
 }
 
 export interface AppConfig {
@@ -18,12 +21,22 @@ export const configProvider = {
   useFactory: (configService: ConfigService): AppConfig => ({
     port: Number(configService.get<string>('PORT', '3000')),
     database: {
-      driver: configService.get<string>('DATABASE_DRIVER', 'mongodb'),
+      driver: configService.get<string>('DATABASE_DRIVER', 'postgres'),
       url: configService.get<string>(
         'DATABASE_URL',
-        'mongodb://localhost:27017/prac',
+        'postgres://localhost:5432/films',
       ),
+      username: configService.get<string>('DATABASE_USERNAME'),
+      password: configService.get<string>('DATABASE_PASSWORD'),
     },
   }),
   inject: [ConfigService],
 };
+
+// Делаем настройки доступными во всех модулях приложения
+@Global()
+@Module({
+  providers: [configProvider],
+  exports: [configProvider],
+})
+export class AppConfigModule {}
