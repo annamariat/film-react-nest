@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
 
 import { OrderService } from './order.service';
 import { CreateOrderDto, OrderResultDto } from './dto/order.dto';
@@ -10,6 +10,7 @@ export class OrderController {
 
   // POST /api/afisha/order
   @Post()
+  @HttpCode(HttpStatus.OK)
   create(
     @Body() order: CreateOrderDto,
   ): Promise<ListResponseDto<OrderResultDto>> {

@@ -62,4 +62,22 @@ export class FilmsRepository {
     }
     return film.schedule.map((session) => this.toScheduleDto(session));
   }
+
+  // Добавляет места в taken одним атомарным запросом.
+  // Обновление сработает, только если ни одно из мест ещё не занято.
+  // Возвращает false, если сеанс не найден или место уже заняли.
+  async takeSeats(
+    filmId: string,
+    sessionId: string,
+    seats: string[],
+  ): Promise<boolean> {
+    const result = await this.films.updateOne(
+      {
+        id: filmId,
+        schedule: { $elemMatch: { id: sessionId, taken: { $nin: seats } } },
+      },
+      { $push: { 'schedule.$.taken': { $each: seats } } },
+    );
+    return result.modifiedCount === 1;
+  }
 }
