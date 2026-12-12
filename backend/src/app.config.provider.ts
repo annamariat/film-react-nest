@@ -8,6 +8,8 @@ export interface AppConfigDatabase {
   url: string;
   username: string;
   password: string;
+  // Шифрованное подключение (нужно облачным базам, например Neon)
+  ssl: boolean;
 }
 
 export interface AppConfig {
@@ -31,6 +33,7 @@ export const configProvider = {
       ),
       username: configService.get<string>('DATABASE_USERNAME'),
       password: configService.get<string>('DATABASE_PASSWORD'),
+      ssl: configService.get<string>('DATABASE_SSL', 'false') === 'true',
     },
   }),
   inject: [ConfigService],
