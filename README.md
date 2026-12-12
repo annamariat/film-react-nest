@@ -22,6 +22,26 @@
 - Сервисы работают с интерфейсом `FilmsRepository`, а его реализация `FilmsPostgresRepository` подставляется через внедрение зависимостей. Поэтому при смене базы контроллеры и сервисы не изменились.
 - Бронирование выполняется в транзакции с блокировкой строки сеанса, поэтому одновременные заказы не продадут одно место дважды.
 
+### Часть 3 — логи, тесты, Docker и деплой (18-й спринт)
+- Три логгера: `DevLogger` (цветной, для разработки), `JsonLogger` и `TskvLogger`. Нужный выбирается переменной `LOGGER` в `.env`.
+- Jest-тесты логгеров и контроллеров: `npm test` в папке `backend`.
+- Dockerfile для бэкенда и фронтенда с многоэтапной сборкой: в итоговый образ не попадают исходники и dev-зависимости.
+- `nginx` отдаёт сайт и пересылает `/api/` и `/content/` бэкенду; `docker-compose.yml` поднимает базу, бэкенд, фронтенд, nginx (порт 80) и pgAdmin (порт 8080).
+- GitHub Action собирает образы при каждом pull request и публикует их в GitHub Container Registry (ghcr.io) при слиянии в `main`.
+
+## Опубликованный сайт
+
+- **Сайт:** https://film-react-nest-co5t.onrender.com
+- **API:** https://film-react-nest-api.onrender.com/api/afisha/films
+
+Всё размещено на бесплатных тарифах, без банковской карты:
+- бэкенд — Docker-образ из `backend/Dockerfile` на [Render](https://render.com) (Free web service);
+- фронтенд — статический сайт на Render;
+- база PostgreSQL — [Neon](https://neon.com) (Free plan), подключение с шифрованием (`DATABASE_SSL=true`).
+
+Бесплатный сервер Render засыпает, если на сайт 15 минут никто не заходит, поэтому первое открытие может занять около минуты.
+Render не запускает `docker-compose`, поэтому nginx и pgAdmin в этом деплое не используются: их можно поднять локально через `docker compose up -d --build`.
+
 ## Технологии
 
 **Бэкенд:** Nest.js 10, TypeScript, TypeORM, PostgreSQL, class-validator, ESLint, Prettier
