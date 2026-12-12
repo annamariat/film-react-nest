@@ -12,6 +12,8 @@ export interface AppConfigDatabase {
 
 export interface AppConfig {
   port: number;
+  // Какой логгер использовать: dev, json или tskv
+  logger: string;
   database: AppConfigDatabase;
 }
 
@@ -20,6 +22,7 @@ export const configProvider = {
   provide: CONFIG,
   useFactory: (configService: ConfigService): AppConfig => ({
     port: Number(configService.get<string>('PORT', '3000')),
+    logger: configService.get<string>('LOGGER', 'dev'),
     database: {
       driver: configService.get<string>('DATABASE_DRIVER', 'postgres'),
       url: configService.get<string>(
