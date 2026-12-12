@@ -28,6 +28,7 @@ import { FilmsPostgresRepository } from './films.postgres.repository';
           database: url.pathname.slice(1),
           username: config.database.username,
           password: config.database.password,
+          ssl: config.database.ssl,
           entities: [Film, Schedule],
           // Таблицы создаются SQL-скриптами из backend/test, не автоматически
           synchronize: false,

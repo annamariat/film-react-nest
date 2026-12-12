@@ -1,2 +1,5 @@
 node_modules
 .idea
+
+# Настройки docker compose с паролями
+.env
