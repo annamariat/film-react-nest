@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      # Ошибка одного образа не отменяет сборку остальных
+      fail-fast: false
       matrix:
         service: [backend, frontend, nginx]
     steps:

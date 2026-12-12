@@ -1,5 +1,6 @@
 # Этап 1: сборка фронтенда (Vite кладёт готовые файлы в dist)
-FROM node:20-alpine AS builder
+# Не alpine: в package-lock.json есть сборщик rollup только для обычного Linux (glibc)
+FROM node:20-slim AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
