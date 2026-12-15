@@ -4,7 +4,8 @@
 .film {
   .about {
     @include mixins.flex(row);
-    gap: 1.5rem;
+    flex-wrap: wrap; // рейтинг, режиссёр и теги переносятся на узком экране
+    gap: 0.5rem 1.5rem;
   }
 
   .about > * {
@@ -40,9 +41,12 @@
 
   .title {
     font-family: $titleFont;
-    font-size: $titleFontSize;
+    // На узком экране длинное название не влезает в 6em — уменьшаем по ширине окна
+    font-size: min(#{$titleFontSize}, 14vw);
     line-height: 93%;
     margin: 0.2em 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .description {
@@ -52,6 +56,11 @@
     max-width: 82%;
     margin: 0;
     margin-block: 0;
+
+    @media (max-width: 600px) {
+      max-width: none;
+      font-size: 1.05em;
+    }
   }
 }
 

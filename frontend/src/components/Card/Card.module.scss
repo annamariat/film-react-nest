@@ -17,5 +17,7 @@
   .text {
     padding: 0.8rem;
     text-align: left;
+    min-width: 0; // длинное название переносится, а не растягивает карточку
+    overflow-wrap: anywhere;
   }
 }

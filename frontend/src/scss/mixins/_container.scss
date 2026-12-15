@@ -23,6 +23,7 @@
 
 @mixin grid($min, $gap) {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax($min, 1fr));
+	// min(..., 100%) — колонка не шире экрана, на 320px сетка не вылезает за край
+	grid-template-columns: repeat(auto-fit, minmax(min(#{$min}, 100%), 1fr));
 	grid-gap: $gap;
 }
